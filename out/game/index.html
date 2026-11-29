@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEEDFALL — grow your world</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #7fa7d0; }
+  #game { width: 100vw; height: 100vh; display: block; cursor: crosshair; }
+  #hud { position: fixed; inset: 0; pointer-events: none; font-family: 'Courier New', monospace; color: #fff; }
+  .panel { background: rgba(10, 20, 30, 0.55); border: 1px solid rgba(255,255,255,0.25); border-radius: 6px; padding: 8px 12px; }
+  #seeds { position: absolute; left: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+  .seed-row { display: flex; gap: 8px; align-items: center; padding: 2px 6px; border-radius: 4px; }
+  .seed-row.sel { outline: 2px solid #fff; background: rgba(255,255,255,0.14); }
+  .seed-chip { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  #beacon { position: absolute; right: 14px; top: 14px; font-size: 16px; text-align: right; }
+  #blight { position: absolute; right: 14px; bottom: 14px; font-size: 13px; text-align: right; }
+  #blightbar { width: 180px; height: 10px; background: rgba(255,255,255,0.2); border-radius: 5px; margin-top: 4px; overflow: hidden; }
+  #blightfill { height: 100%; width: 0%; background: linear-gradient(90deg, #7a4fd0, #b03fff); }
+  #crosshair { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 22px; color: #fff; text-shadow: 0 0 3px #000; }
+  #center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #title-card h1 { font-size: 84px; letter-spacing: 14px; margin: 0; color: #ffe9a8; text-shadow: 0 4px 0 #a3541e, 0 8px 24px rgba(0,0,0,0.5); }
+  #title-card .tag { font-size: 20px; margin: 10px 0 22px; color: #dff1ff; text-shadow: 0 2px 4px #000; }
+  #title-card .controls { font-size: 15px; line-height: 1.7; color: #eef6ff; text-shadow: 0 1px 3px #000; }
+  #title-card .press { margin-top: 24px; font-size: 22px; color: #ffffff; animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity: 0.25; } }
+  #endcard h1 { font-size: 64px; margin: 0; text-shadow: 0 4px 0 rgba(0,0,0,0.6); }
+  #endcard .why { font-size: 18px; margin: 12px 0 20px; }
+  #endcard .press { font-size: 20px; }
+  .hidden { display: none !important; }
+  #vignette { position: absolute; inset: 0; box-shadow: inset 0 0 180px rgba(8, 12, 30, 0.55); }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud">
+  <div id="vignette"></div>
+  <div id="center">
+    <div id="title-card" class="panel">
+      <h1>SEEDFALL</h1>
+      <div class="tag">You cannot place blocks. You grow them.</div>
+      <div class="controls">
+        WASD move &nbsp;·&nbsp; Mouse look &nbsp;·&nbsp; Space jump<br>
+        Left click mine &nbsp;·&nbsp; Right click plant seed &nbsp;·&nbsp; 1-4 select seed<br>
+        R restart &nbsp;·&nbsp; M mute &nbsp;·&nbsp; Esc release mouse<br>
+        Fill all 5 beacon slots before the Blight takes them.
+      </div>
+      <div class="press">Press Enter to start</div>
+    </div>
+    <div id="endcard" class="panel hidden">
+      <h1 id="end-title"></h1>
+      <div class="why" id="end-why"></div>
+      <div class="press">Press R to restart</div>
+    </div>
+  </div>
+  <div id="seeds" class="panel"></div>
+  <div id="beacon" class="panel"></div>
+  <div id="blight" class="panel">
+    <div id="blight-label">BLIGHT</div>
+    <div id="blightbar"><div id="blightfill"></div></div>
+  </div>
+  <div id="crosshair" class="hidden">+</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
