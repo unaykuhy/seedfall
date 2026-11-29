@@ -1,0 +1,6 @@
+[
+  { "name": "1-title.jpg", "query": "?shot=title&seed=1337", "size": "1600x900" },
+  { "name": "2-sprouts.jpg", "query": "?shot=sprouts&seed=1337", "size": "1600x900" },
+  { "name": "3-bridge.jpg", "query": "?shot=bridge&seed=1337", "size": "1600x900" },
+  { "name": "4-hero.jpg", "query": "?shot=hero&seed=1337", "size": "1600x900" }
+]
