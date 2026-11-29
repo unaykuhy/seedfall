@@ -173,9 +173,21 @@ function stageScene() {
   });
   if (shot === 'title') player = null; // fall back to the cinematic camera
   else if (player) {
-    // aim the first-person camera at each shot's staged scene
+    // aim the first-person camera at each shot's staged scene. bridge/hero step
+    // +3/+2 toward the staging line and level the pitch to -0.03 so the grown
+    // bridge, the beacon pad and the sprouts share one frame (was -0.1, which
+    // hung the bridge on the horizon between empty sky and near ground).
     const AIM = { hero: Math.PI * 1.25, bridge: Math.PI * 1.25, blight: Math.PI * 0.25, sprouts: Math.PI * 1.25 };
-    if (AIM[shot] !== undefined) { player.yaw = AIM[shot]; player.pitch = -0.1; }
+    if (AIM[shot] !== undefined) {
+      player.yaw = AIM[shot];
+      if (shot === 'bridge' || shot === 'hero') {
+        player.pitch = -0.03;
+        player.x += 3;
+        player.z += 2;
+      } else {
+        player.pitch = -0.1;
+      }
+    }
   }
   window.__shotReady = true;
 }
