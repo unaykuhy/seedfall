@@ -172,7 +172,13 @@ function stageScene() {
     fillBeacon: (i) => { game.beacons[i].filled = true; },
   });
   if (shot === 'title') player = null; // fall back to the cinematic camera
+  else if (player) {
+    // aim the first-person camera at each shot's staged scene
+    const AIM = { hero: Math.PI * 1.25, bridge: Math.PI * 1.25, blight: Math.PI * 0.25, sprouts: Math.PI * 1.25 };
+    if (AIM[shot] !== undefined) { player.yaw = AIM[shot]; player.pitch = -0.1; }
+  }
   window.__shotReady = true;
 }
 stageScene();
+renderer.buildAll(); // initial chunk meshes; later edits flow through fx dirty chunks
 requestAnimationFrame(frame);

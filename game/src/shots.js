@@ -9,6 +9,7 @@ export const SHOTS = [
   { name: '2-sprouts.jpg', query: '?shot=sprouts&seed=1337' },
   { name: '3-bridge.jpg', query: '?shot=bridge&seed=1337' },
   { name: '4-hero.jpg', query: '?shot=hero&seed=1337' },
+  { name: '5-blight.jpg', query: '?shot=blight&seed=1337' },
 ];
 
 /**
@@ -48,8 +49,24 @@ export function stageShot(name, game, hooks) {
       game.seeds[BLOCK.GLOWQUARTZ] = 1;
       game.seeds[BLOCK.MOSSCAP] = 3;
       game.seeds[BLOCK.DRIFTSTONE] = 4;
+      // a sprout at all three growth stages: seedling, sapling, solid block
+      hooks.startGrowth(6, 2, 4, BLOCK.EMBERBLOOM, 0);
+      hooks.startGrowth(8, 2, 3, BLOCK.GLOWQUARTZ, 1);
+      hooks.place(10, 2, 4, BLOCK.MOSSCAP);
       break;
     }
+
+    case 'blight':
+      // the Blight has taken the spawn island's edge and is creeping inward
+      for (let i = 0; i < 12; i++) hooks.place(-9 + i, 0, -8, BLOCK.BLIGHT);
+      for (let i = 0; i < 10; i++) hooks.place(-8 + i, 0, -7, BLOCK.BLIGHT);
+      for (let i = 0; i < 7; i++) hooks.place(-6 + i, 0, -6, BLOCK.BLIGHT);
+      hooks.startGrowth(-2, 1, -4, BLOCK.EMBERBLOOM, 1); // a sapling still fights
+      game.blightRings = 9;
+      game.seeds[BLOCK.EMBERBLOOM] = 2;
+      game.seeds[BLOCK.DRIFTSTONE] = 3;
+      break;
+
     default:
       break;
   }

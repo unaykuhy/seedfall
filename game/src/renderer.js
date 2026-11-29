@@ -123,7 +123,7 @@ export class Renderer {
       const [cx, cz] = key.split(',').map(Number);
       const mesh = this._mesh(cx, cz);
       let entry = this.chunkVBO.get(key);
-      if (!entry) entry = this.chunkVBO.get(key) = { vbo: gl.createBuffer(), ibo: gl.createBuffer(), count: 0 };
+      if (!entry) { entry = { vbo: gl.createBuffer(), ibo: gl.createBuffer(), count: 0 }; this.chunkVBO.set(key, entry); }
       entry.count = mesh.idx.length;
       gl.bindBuffer(gl.ARRAY_BUFFER, entry.vbo);
       gl.bufferData(gl.ARRAY_BUFFER, mesh.verts, gl.STATIC_DRAW);
