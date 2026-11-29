@@ -9,6 +9,8 @@ import { Player } from './player.js';
 import { Input } from './input.js';
 import { Game } from './game.js';
 import { UI } from './ui.js';
+import { Audio } from './audio.js';
+import { stageShot } from './shots.js';
 
 const params = new URLSearchParams(location.search);
 const SEED = Number(params.get('seed')) || 1337;
@@ -149,8 +151,10 @@ function frame(t) {
 }
 
 // ---- screenshot staging ----------------------------------------------------------
+// Delegates scene arrangement to shots.js; this wrapper only prepares the run
+// (seed counts, hooks wired to the live game) and the ?shot= dispatch.
 window.__shotReady = false;
-function stageShot() {
+function stageScene() {
   const shot = params.get('shot');
   if (!shot) { window.__shotReady = true; return; }
   startRun();
@@ -159,12 +163,16 @@ function stageShot() {
   game.seeds[BLOCK.GLOWQUARTZ] = 3;
   game.seeds[BLOCK.MOSSCAP] = 2;
   game.seeds[BLOCK.DRIFTSTONE] = 5;
-  if (shot === 'hero') {
-    game.beacons[0].filled = true; game.beacons[1].filled = true;
-    game.beacons[2].filled = true; game.beacons[3].filled = true;
-  }
-  if (shot === 'title') { game.state = 'title'; player = null; }
+  stageShot(shot, game, {
+    place: (x, y, z, type) => { world.set(x, y, z, type); fx.dirty(x, z); },
+    startGrowth: (x, y, z, type, stage) => {
+      world.set(x, y, z, BLOCK.AIR); // growth stages render from fx, not world cells
+      game.growing.push({ x, y, z, stage, timer: 1.35, type });
+    },
+    fillBeacon: (i) => { game.beacons[i].filled = true; },
+  });
+  if (shot === 'title') player = null; // fall back to the cinematic camera
   window.__shotReady = true;
 }
-stageShot();
+stageScene();
 requestAnimationFrame(frame);
